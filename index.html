@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GramFit Tounsi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <h1>GramFit Tounsi</h1>
+        <p class="tag">Healthy Menu</p>
+      </div>
+
+      <nav class="main-nav">
+        <a href="#products">Mekletna</a>
+        <a href="#cart">El 9offa</a>
+        <a href="#order">Ekmandi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content wrap">
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <h2 class="section-title">GramFit Tounsi — Healthy Menu</h2>
+      <div id="product-list" class="grid"></div>
+    </section>
+
+    <!-- CART (reste sur la même page) -->
+    <aside id="cart" class="cart-panel section">
+      <h2>El 9offa</h2>
+      <div id="cart-items"></div>
+      <div id="cart-summary" class="cart-summary"></div>
+      <button id="order-btn" class="btn primary" onclick="openOrder()">Ekmandi</button>
+    </aside>
+
+    <!-- ORDER FORM -->
+    <section id="order" class="section order-section">
+      <h2>3adi commande</h2>
+      <form id="order-form">
+        <label>Nom complet</label>
+        <input id="cust-name" type="text" required />
+
+        <label>Téléphone</label>
+        <input id="cust-phone" type="tel" required />
+
+        <label>Ville</label>
+        <select id="cust-city">
+          <option value="">-- Choisissez --</option>
+          <option value="Tunis">Tunis</option>
+          <option value="Sousse">Sousse</option>
+          <option value="Sfax">Sfax</option>
+          <option value="Autre">Autre</option>
+        </select>
+
+        <input id="cust-city-other" type="text" placeholder="Entrez votre ville" style="display:none" />
+
+        <label>Adresse complète</label>
+        <input id="cust-address" type="text" required />
+
+        <div class="order-actions">
+          <button type="submit" class="btn primary">Confirmer la commande</button>
+          <button type="button" class="btn secondary" onclick="clearCart()">Vider la 9offa</button>
+        </div>
+      </form>
+
+      <div id="invoice" class="invoice" style="display:none"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="year"></span> GramFit Tounsi</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
